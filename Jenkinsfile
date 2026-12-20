@@ -1,16 +1,27 @@
 pipeline {
   agent any
+  environment {
+    APP_URL = 'http://localhost'
+    DB_PASSWORD = 'ci-only'
+  }
   stages {
-    stage('Unit tests') {
+    stage('Build') {
       steps {
         sh '''
           export APP_KEY=base64:$(openssl rand -base64 32)
-          export APP_URL=http://localhost DB_PASSWORD=ci-only
-          docker compose --profile test run --rm --build test
+          docker compose --profile test build test
         '''
       }
     }
-    stage('Deploy to prod') {
+    stage('Test') {
+      steps {
+        sh '''
+          export APP_KEY=base64:$(openssl rand -base64 32)
+          docker compose --profile test run --rm test
+        '''
+      }
+    }
+    stage('Deploy') {
       steps {
         sshagent(['vm-ssh']) {
           sh '''
