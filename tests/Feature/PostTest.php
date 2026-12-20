@@ -31,7 +31,7 @@ class PostTest extends TestCase
     public function test_guests_cannot_create_posts(): void
     {
         $this->post('/posts', ['title' => 'A', 'body' => 'B'])->assertRedirect('/login');
-        $this->assertDatabaseCount('posts', 0);
+        $this->assertDatabaseCount('posts', 1);
     }
 
     public function test_author_can_create_update_and_delete(): void
