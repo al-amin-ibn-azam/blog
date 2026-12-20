@@ -1,5 +1,5 @@
 <x-blog-layout>
-    <h1 class="mb-6 text-3xl font-bold tracking-tight text-slate-900">Latest posts</h1>
+    <h1 class="mb-6 text-3xl font-bold tracking-tight text-slate-900">Latest posts Update</h1>
     <div class="space-y-4">
         @forelse ($posts as $post)
             <article class="relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-indigo-300 hover:shadow-md">
