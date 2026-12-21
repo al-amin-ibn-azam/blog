@@ -15,7 +15,7 @@ class PostController extends Controller
         return view('posts.index', ['posts' => Post::with('user')->latest()->paginate(10)]);
     }
 
-    public function create(): View
+    public function create(): array
     {
         return view('posts.form', ['post' => new Post]);
     }
