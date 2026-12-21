@@ -13,6 +13,15 @@ pipeline {
         '''
       }
     }
+    stage('Code quality') {
+      steps {
+        // Pint (style) and Larastan (static analysis), run inside the test image.
+        sh '''
+          export APP_KEY=base64:$(openssl rand -base64 32)
+          docker compose --profile test run --rm test composer check
+        '''
+      }
+    }
     stage('Test') {
       steps {
         sh '''
